@@ -1,0 +1,29 @@
+{
+  "name": "synchronous-global-state-management-system",
+  "version": "0.1.0",
+  "description": "Practice app: the main process owns the real state; each renderer window keeps a synchronous mirrored copy kept in sync over IPC.",
+  "private": true,
+  "author": "Divyank Malik <dmalik10@asu.edu>",
+  "type": "commonjs",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run type-check && vite build",
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^33.0.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0",
+    "vite-plugin-electron": "^0.29.0"
+  }
+}

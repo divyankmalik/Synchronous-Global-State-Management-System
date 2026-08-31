@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    /* --- Which JavaScript to target and assume exists --- */
+    // Both Electron's Node (v20+) and its Chromium fully support ES2022.
+    "target": "ES2022",
+    // Global types available everywhere. DOM = browser APIs (document, window, fetch).
+    // Node globals (process, __dirname) come in automatically via @types/node.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    // Use modern `import`/`export` syntax in our source...
+    "module": "ESNext",
+    // ...and resolve those imports the way a bundler does (Vite, esbuild, Rollup).
+    "moduleResolution": "Bundler",
+
+    /* --- tsc is ONLY a type-checker here; Vite/esbuild does the real compiling --- */
+    // Never let tsc write .js files. `npm run type-check` just validates types.
+    "noEmit": true,
+    // esbuild compiles each file alone, with no cross-file type info. This flag makes
+    // tsc reject the few constructs that assumption breaks (e.g. const enums).
+    "isolatedModules": true,
+    // Treat every file as its own module even if it has no import/export yet.
+    "moduleDetection": "force",
+
+    /* --- Interop and convenience --- */
+    // Smooth over CommonJS vs ES module default-import differences.
+    "esModuleInterop": true,
+    // Allow `import data from './x.json'`.
+    "resolveJsonModule": true,
+    // Don't type-check .d.ts files inside node_modules. Big speed win; avoids
+    // third-party type bugs breaking your build.
+    "skipLibCheck": true,
+    // "File.ts" and "file.ts" are the same on Windows but not on Linux CI. Enforce
+    // consistent casing so imports don't break when the project moves.
+    "forceConsistentCasingInFileNames": true,
+
+    /* --- React --- */
+    // The modern JSX transform: compiles <App/> without needing `import React`.
+    "jsx": "react-jsx",
+
+    /* --- Type safety --- */
+    // Turns on the whole family of strict checks (null checks, implicit any, etc.).
+    // This is the setting that actually trains good habits.
+    "strict": true,
+    // Error on a `case` that falls through into the next without `break`/`return`.
+    "noFallthroughCasesInSwitch": true
+  },
+  // Which files this config applies to. None of these exist yet — that's fine.
+  "include": ["src", "electron", "vite.config.ts"]
+}
